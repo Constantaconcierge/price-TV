@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Прайс-лист компьютерного клуба (9:16 TV)</title>
+  <title>Прайс-лист компьютерного клуба (9:16 TV — Новогодний)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Russo+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Russo+One&family=Unbounded:wght@800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg-deep: #060910;
-      --bg-card: rgba(10, 17, 28, 0.86);
+      --bg-card: rgba(8, 15, 28, 0.84);
       --border-card: rgba(45, 212, 191, 0.24);
       --teal-badge-bg: rgba(16, 68, 78, 0.55);
       --teal-badge-border: rgba(56, 224, 212, 0.55);
@@ -39,7 +39,6 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* Внешняя сцена на весь экран браузера */
     .tv-stage {
       width: 100vw;
       height: 100vh;
@@ -51,7 +50,6 @@
       position: relative;
     }
 
-    /* Контейнер аппаратного поворота и точного масштабирования */
     .tv-rotate-wrapper {
       width: 1080px;
       height: 1920px;
@@ -61,7 +59,6 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Базовый вертикальный холст 1080x1920 (Full HD 9:16) */
     .tv-frame {
       width: 1080px;
       height: 1920px;
@@ -69,49 +66,55 @@
       display: flex;
       overflow: hidden;
       background:
-        radial-gradient(circle at 78% 12%, rgba(20, 128, 148, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 14% 50%, rgba(190, 34, 58, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 68% 88%, rgba(190, 34, 58, 0.16) 0%, transparent 44%),
-        linear-gradient(175deg, #070b12 0%, #05080f 52%, #080b13 100%);
+        radial-gradient(ellipse at 78% 10%, rgba(28, 128, 178, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse at 18% 46%, rgba(92, 48, 168, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse at 72% 84%, rgba(190, 34, 58, 0.16) 0%, transparent 46%),
+        linear-gradient(175deg, #050915 0%, #040712 52%, #080a16 100%);
       box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
       transition: transform 1.8s ease;
     }
 
-    /* Тонкая техническая сетка на фоне */
     .bg-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(77, 216, 240, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(77, 216, 240, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(77, 216, 240, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77, 216, 240, 0.025) 1px, transparent 1px);
       background-size: 48px 48px;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Плавающие фоновые световые ауры */
     .ambient-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(75px);
+      filter: blur(85px);
       pointer-events: none;
       z-index: 1;
     }
     .ambient-orb--1 {
-      width: 500px;
-      height: 500px;
-      top: 100px;
-      right: -120px;
-      background: rgba(24, 168, 184, 0.11);
+      width: 560px;
+      height: 560px;
+      top: 80px;
+      right: -130px;
+      background: rgba(30, 152, 224, 0.15);
       animation: orbDriftA 18s ease-in-out infinite alternate;
     }
     .ambient-orb--2 {
-      width: 440px;
-      height: 440px;
-      bottom: 320px;
-      left: 140px;
-      background: rgba(217, 56, 78, 0.1);
+      width: 480px;
+      height: 480px;
+      bottom: 340px;
+      left: 120px;
+      background: rgba(114, 58, 214, 0.14);
       animation: orbDriftB 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb--3 {
+      width: 420px;
+      height: 420px;
+      top: 760px;
+      right: 40px;
+      background: rgba(16, 185, 129, 0.09);
+      animation: orbDriftA 25s ease-in-out infinite alternate-reverse;
     }
     @keyframes orbDriftA {
       0% { transform: translate(0, 0) scale(1); }
@@ -122,7 +125,6 @@
       100% { transform: translate(85px, -75px) scale(1.15); }
     }
 
-    /* Холст фоновых частиц и световых штрихов */
     #particles-canvas {
       position: absolute;
       inset: 0;
@@ -133,10 +135,107 @@
     }
 
     /* =========================================================
-       ЛЕВАЯ БОКОВАЯ ПАНЕЛЬ (КРАСНЫЙ КОНТУРНЫЙ PRICE + ЧАСЫ)
+       ЖИВОЕ ФОТОРЕАЛИСТИЧНОЕ НОВОГОДНЕЕ ОФОРМЛЕНИЕ (ХВОЯ + ОГНИ)
+       ========================================================= */
+    .ny-top-garland-wrap {
+      position: absolute;
+      top: -46px;
+      left: -14px;
+      width: 1108px;
+      height: auto;
+      pointer-events: none;
+      z-index: 30;
+    }
+    .ny-top-garland-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78)) contrast(1.06) saturate(1.08);
+    }
+
+    /* Боковые живые еловые ветки, мягко окутывающие прайс без перекрытия цифр */
+    .ny-side-branch {
+      position: absolute;
+      pointer-events: none;
+      z-index: 25;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.75)) contrast(1.05) saturate(1.06);
+    }
+    .ny-side-branch--right-mid {
+      top: 605px;
+      right: -50px;
+      width: 98px;
+      height: auto;
+      opacity: 0.94;
+    }
+    .ny-side-branch--right-low {
+      top: 1245px;
+      right: -54px;
+      width: 94px;
+      height: auto;
+      transform: scaleY(-1);
+      opacity: 0.9;
+    }
+    .ny-side-branch--left-mid {
+      top: 865px;
+      left: 118px;
+      width: 86px;
+      height: auto;
+      transform: scaleX(-1) rotate(-4deg);
+      opacity: 0.84;
+      z-index: 4;
+    }
+
+    /* Мигающие реалистичные огоньки гирлянды поверх живой хвои */
+    .ny-lights-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 32;
+    }
+    .ny-led {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+    }
+    .ny-led::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--led-color) 0%, transparent 70%);
+      opacity: 0.78;
+    }
+    .ny-led::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px var(--led-color);
+    }
+    .ny-led--a { animation: ledGlowA 1.8s ease-in-out infinite; }
+    .ny-led--b { animation: ledGlowB 2.2s ease-in-out infinite; }
+    .ny-led--c { animation: ledGlowA 1.5s ease-in-out infinite 0.55s; }
+    .ny-led--d { animation: ledGlowB 2.5s ease-in-out infinite 0.35s; }
+
+    @keyframes ledGlowA {
+      0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+      50% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.75); }
+    }
+    @keyframes ledGlowB {
+      0%, 100% { opacity: 0.28; transform: translate(-50%, -50%) scale(0.75); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+    }
+
+    /* =========================================================
+       ЛЕВАЯ БОКОВАЯ ПАНЕЛЬ (КОНТУРНЫЙ PRICE + ЧАСЫ)
        ========================================================= */
     .price-sidebar {
-      width: 172px;
+      width: 162px;
       height: 100%;
       flex-shrink: 0;
       position: relative;
@@ -145,13 +244,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 40px 0 36px 0;
-      background: linear-gradient(180deg, rgba(20, 4, 9, 0.97) 0%, rgba(10, 2, 6, 0.99) 50%, rgba(20, 4, 9, 0.97) 100%);
+      padding: 138px 0 30px 0;
+      background: linear-gradient(180deg, rgba(20, 4, 9, 0.95) 0%, rgba(10, 2, 6, 0.98) 50%, rgba(20, 4, 9, 0.95) 100%);
       border-right: 2.5px solid rgba(217, 56, 78, 0.48);
       overflow: hidden;
     }
 
-    /* Бегущий вертикальный световой луч по разделителю (усиленный белый свет) */
     .sidebar-beam {
       position: absolute;
       top: -320px;
@@ -186,7 +284,6 @@
       100% { transform: translateY(-2200px); opacity: 0; }
     }
 
-    /* Строгая центровка слова PRICE */
     .sidebar-word-wrap {
       flex: 1;
       width: 100%;
@@ -201,7 +298,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: scaleY(1.22);
+      transform: scaleY(1.18);
       transform-origin: center center;
     }
 
@@ -210,7 +307,7 @@
       writing-mode: vertical-rl;
       transform: rotate(180deg);
       font-family: 'Russo One', sans-serif;
-      font-size: 138px;
+      font-size: 132px;
       line-height: 1;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -219,7 +316,6 @@
       padding: 0;
     }
 
-    /* Основной контурный слой в красном неоне (первоначальный стиль) */
     .price-word-base {
       color: rgba(217, 56, 78, 0.14);
       -webkit-text-stroke: 5px #d9384e;
@@ -227,32 +323,16 @@
       animation: priceBreath 5.2s ease-in-out infinite alternate;
     }
     @keyframes priceBreath {
-      0% {
-        -webkit-text-stroke-color: #c82c42;
-        filter: drop-shadow(0 0 14px rgba(217, 56, 78, 0.35));
-      }
-      100% {
-        -webkit-text-stroke-color: #ff586e;
-        filter: drop-shadow(0 0 26px rgba(255, 88, 110, 0.56));
-      }
+      0% { -webkit-text-stroke-color: #c82c42; filter: drop-shadow(0 0 14px rgba(217, 56, 78, 0.35)); }
+      100% { -webkit-text-stroke-color: #ff586e; filter: drop-shadow(0 0 26px rgba(255, 88, 110, 0.56)); }
     }
 
-    /* Бегущий снизу вверх блик по буквам PRICE (усиленный белый свет) */
     .price-word-shine {
       position: absolute;
       inset: 0;
       color: transparent;
       -webkit-text-stroke: 5px transparent;
-      background: linear-gradient(
-        0deg,
-        transparent 0%,
-        transparent 34%,
-        rgba(255, 255, 255, 0.55) 44%,
-        #ffffff 50%,
-        rgba(255, 255, 255, 0.55) 56%,
-        transparent 66%,
-        transparent 100%
-      );
+      background: linear-gradient(0deg, transparent 0%, transparent 34%, rgba(255, 255, 255, 0.55) 44%, #ffffff 50%, rgba(255, 255, 255, 0.55) 56%, transparent 66%, transparent 100%);
       background-size: 100% 260%;
       -webkit-background-clip: text;
       background-clip: text;
@@ -266,10 +346,9 @@
       100% { background-position: 0% -120%; }
     }
 
-    /* Часы внизу боковой панели */
     .sidebar-clock {
       font-family: 'Russo One', sans-serif;
-      font-size: 28px;
+      font-size: 27px;
       letter-spacing: 0.08em;
       color: #f3d2d8;
       text-shadow: 0 0 12px rgba(217, 56, 78, 0.42);
@@ -277,18 +356,13 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 12px;
       background: rgba(34, 10, 18, 0.78);
       border: 2px solid rgba(217, 56, 78, 0.48);
     }
-    .clock-colon {
-      animation: colonBlink 1.6s steps(2, start) infinite;
-    }
-    @keyframes colonBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
+    .clock-colon { animation: colonBlink 1.6s steps(2, start) infinite; }
+    @keyframes colonBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
     /* =========================================================
        ПРАВАЯ ОСНОВНАЯ ОБЛАСТЬ КОНТЕНТА
@@ -297,44 +371,43 @@
       flex: 1;
       height: 100%;
       position: relative;
-      z-index: 5;
+      z-index: 10;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 36px 38px 34px 36px;
-      gap: 22px;
+      padding: 238px 34px 22px 32px;
+      gap: 10px;
     }
 
-    /* Шапка: ПРАЙС-ЛИСТ слева, логотип E-G справа */
     .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 4px;
+      gap: 18px;
+      padding-left: 10px;
     }
 
     .main-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 66px;
+      font-size: 58px;
       line-height: 1;
       letter-spacing: 0.03em;
       color: #eef6ff;
-      text-shadow: 0 0 24px rgba(56, 152, 236, 0.32);
+      text-shadow: 0 0 24px rgba(56, 152, 236, 0.34);
       margin: 0;
     }
 
     .status-pill {
-      margin-top: 10px;
+      margin-top: 8px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 9999px;
       background: rgba(12, 34, 44, 0.78);
       border: 2px solid rgba(56, 224, 212, 0.44);
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: #7ee7df;
@@ -353,10 +426,9 @@
       50% { transform: scale(1.2); opacity: 1; }
     }
 
-    /* Логотип E-G справа сверху */
     .club-logo-box {
-      width: 112px;
-      height: 112px;
+      width: 96px;
+      height: 96px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -372,23 +444,22 @@
     }
     @keyframes logoFloat {
       0% { transform: translateY(0px); }
-      100% { transform: translateY(-6px); }
+      100% { transform: translateY(-5px); }
     }
 
     /* =========================================================
-       КАРТОЧКИ ТАРИФОВ (ПЕРВОНАЧАЛЬНЫЙ ЧИСТЫЙ СТИЛЬ)
+       КАРТОЧКИ ТАРИФОВ
        ========================================================= */
     .zone-card {
-      background: var(--bg-card);
+      background: rgba(8, 15, 28, 0.84);
       border: 2.5px solid var(--border-card);
-      border-radius: 24px;
-      padding: 22px 28px 20px 28px;
+      border-radius: 22px;
+      padding: 18px 22px 16px 22px;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.16), 0 12px 32px rgba(0, 0, 0, 0.42);
+      box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.16), 0 12px 32px rgba(0, 0, 0, 0.44);
       animation: cardBorderBreath 7s ease-in-out infinite alternate;
     }
-    /* Проезжающий белый свет по всей карточке */
     .zone-card::after {
       content: '';
       position: absolute;
@@ -396,15 +467,8 @@
       left: -140%;
       width: 65%;
       height: 140%;
-      background: linear-gradient(
-        108deg,
-        transparent 22%,
-        rgba(255, 255, 255, 0.06) 40%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0.06) 60%,
-        transparent 78%
-      );
-      animation: cardWhiteSweep 6.2s ease-in-out infinite;
+      background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.05) 60%, transparent 78%);
+      animation: cardWhiteSweep 6.4s ease-in-out infinite;
       pointer-events: none;
       z-index: 2;
     }
@@ -417,13 +481,12 @@
       100% { border-color: rgba(110, 232, 255, 0.65); }
     }
 
-    /* Шапка карточки: бирюзовая капсула слева + колонки Будни/Выходные справа */
     .zone-top-bar {
       display: grid;
-      grid-template-columns: 1fr 160px 160px;
+      grid-template-columns: 1fr 150px 150px;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
       margin-bottom: 6px;
       border-bottom: 2px solid rgba(77, 216, 240, 0.24);
     }
@@ -434,13 +497,13 @@
       display: inline-flex;
       align-items: center;
       width: fit-content;
-      padding: 9px 24px;
-      border-radius: 14px;
+      padding: 8px 24px;
+      border-radius: 13px;
       background: var(--teal-badge-bg);
       border: 2px solid var(--teal-badge-border);
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 24px;
+      font-size: 22px;
       letter-spacing: 0.05em;
       color: #a5f3fc;
       text-transform: uppercase;
@@ -462,145 +525,272 @@
       100% { left: 170%; }
     }
 
-    .col-head {
-      text-align: right;
-      line-height: 1.2;
-    }
-    .col-head-main {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.05em;
-      color: #cbd5e1;
-      text-transform: uppercase;
-    }
-    .col-head-main--weekend {
-      color: var(--cyan-price);
-    }
-    .col-head-sub {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #64748b;
-      margin-top: 2px;
-    }
+    .col-head { text-align: right; line-height: 1.2; }
+    .col-head-main { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.05em; color: #cbd5e1; text-transform: uppercase; }
+    .col-head-main--weekend { color: var(--cyan-price); }
+    .col-head-sub { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #64748b; margin-top: 2px; }
 
-    /* Строки тарифов PC */
-    .tariff-list {
-      display: flex;
-      flex-direction: column;
-    }
+    .tariff-list { display: flex; flex-direction: column; }
     .pc-row {
       display: grid;
-      grid-template-columns: 1fr 160px 160px;
+      grid-template-columns: 1fr 150px 150px;
       align-items: center;
       gap: 12px;
-      padding: 13px 10px;
+      padding: 10px 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.09);
       border-radius: 10px;
       animation: rowWave 9s ease-in-out infinite;
       animation-delay: calc(var(--row-idx, 0) * 0.45s);
     }
-    .pc-row:last-child {
-      border-bottom: none;
-    }
+    .pc-row:last-child { border-bottom: none; }
     @keyframes rowWave {
       0%, 72%, 100% { background: transparent; }
       84% { background: rgba(45, 212, 191, 0.07); }
     }
 
-    .pc-label-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .pc-label {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 27px;
-      color: #f1f5f9;
-      letter-spacing: 0.01em;
-    }
-    .pc-sub {
-      font-size: 17px;
-      font-weight: 600;
-      color: #7c93ad;
-      letter-spacing: 0.02em;
-    }
+    .pc-label-wrap { display: flex; align-items: baseline; gap: 12px; }
+    .pc-label { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 24px; color: #f1f5f9; }
+    .pc-sub { font-size: 15px; font-weight: 600; color: #7c93ad; }
 
     .price-value {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 31px;
+      font-size: 28px;
       line-height: 1;
       color: #f8fafc;
       white-space: nowrap;
       text-align: right;
+      font-variant-numeric: tabular-nums;
       text-shadow: 0 0 10px rgba(77, 216, 240, 0.16);
     }
-    .price-value--weekend {
-      color: var(--cyan-price);
-      text-shadow: 0 0 12px rgba(77, 216, 240, 0.28);
+    .price-value--weekend { color: var(--cyan-price); }
+
+    /* =========================================================
+       КРУПНЫЙ НАСЫЩЕННЫЙ ПАКЕТ 18 ЧАСОВ — 1500₽ (ПО ЗАПРОСУ ТИГРАНА)
+       ========================================================= */
+    .special-pack-strip {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: linear-gradient(95deg, #065f46 0%, #059669 52%, #047857 100%);
+      border: 2.5px solid #6ee7b7;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .special-pack-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      left: -135%;
+      width: 65%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+      animation: badgeSheen 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .special-pack-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .special-pack-tag {
+      padding: 6px 14px;
+      border-radius: 9px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .special-pack-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 27px;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 40, 24, 0.45);
+    }
+    .special-pack-sub {
+      font-size: 14px;
+      font-weight: 800;
+      color: #d1fae5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .special-pack-price {
+      font-family: 'Unbounded', 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 3px 0 rgba(2, 44, 34, 0.72);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Блок PlayStation 5 (полноширинный чистый стиль) */
+    /* =========================================================
+       PLAYSTATION 5 + ЧЁТКАЯ ЗАЧЁРКНУТАЯ 2000₽ -> 1200₽ + КРУПНАЯ 2+1=3
+       ========================================================= */
     .ps5-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .ps5-note {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #6b87a3;
-      text-transform: uppercase;
-    }
+    .ps5-note { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #6b87a3; text-transform: uppercase; }
     .ps5-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 16px;
     }
     .ps5-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 22px;
-      border-radius: 16px;
+      padding: 13px 18px;
+      border-radius: 15px;
       background: rgba(14, 24, 38, 0.85);
-      border: 1px solid rgba(77, 216, 240, 0.18);
+      border: 1px solid rgba(77, 216, 240, 0.2);
     }
-    .ps5-item-title {
+    .ps5-item-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 23px; color: #f1f5f9; line-height: 1.1; }
+    .ps5-item-sub { font-size: 13px; font-weight: 700; color: #82a3c4; margin-top: 3px; text-transform: uppercase; }
+
+    /* Чёткая старая цена 2000₽ (читаемая!) + бритвенно-резкая 1200₽ без красного «пятна» */
+    .sale-price-stack {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      white-space: nowrap;
+    }
+    .old-price-strike {
+      position: relative;
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1;
+      color: #e2e8f0;
+      opacity: 0.94;
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .old-price-strike::after {
+      content: '';
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 3.5px;
+      background: #ff2644;
+      border-radius: 2px;
+      transform: translateY(-50%) rotate(-11deg);
+    }
+    .new-price-hot {
+      font-family: 'Unbounded', 'Russo One', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ff2e4c;
+      text-shadow: 0 3px 0 #3f0711, 0 0 8px rgba(255, 46, 76, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Крупная выделенная плашка акции PS5 2+1=3 */
+    .ps5-promo-strip {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 22px;
+      border-radius: 15px;
+      background: linear-gradient(95deg, rgba(29, 78, 216, 0.82) 0%, rgba(14, 116, 144, 0.85) 100%);
+      border: 2.5px solid #7dd3fc;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .ps5-promo-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      left: -135%;
+      width: 65%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+      animation: badgeSheen 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .ps5-promo-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .ps5-promo-badge {
+      padding: 7px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #0b1120;
+      font-family: 'Unbounded', 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.45);
+      white-space: nowrap;
+    }
+    .ps5-promo-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 2px 6px rgba(6, 24, 52, 0.5);
+    }
+    .ps5-promo-time {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 26px;
-      color: #f1f5f9;
-      line-height: 1.1;
-    }
-    .ps5-item-sub {
       font-size: 15px;
-      font-weight: 600;
-      color: #7c93ad;
-      margin-top: 4px;
+      color: #e0f2fe;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
     }
 
     /* =========================================================
-       НИЖНИЙ БЛОК АКЦИИ (КРАСНЫЙ РУБИНОВЫЙ АКЦЕНТ + ПОДАРКИ)
+       НИЖНИЙ БЛОК АКЦИИ — ПАКЕТ «ГРЕХ НЕ ВЗЯТЬ» + ЛУНА + УГОЛОК
        ========================================================= */
     .promo-card {
       position: relative;
-      border-radius: 26px;
-      padding: 20px 24px 20px 24px;
+      border-radius: 24px;
+      padding: 18px 24px 18px 24px;
       background:
-        radial-gradient(circle at 22% 32%, rgba(217, 56, 78, 0.18) 0%, transparent 56%),
-        linear-gradient(160deg, rgba(24, 11, 18, 0.94) 0%, rgba(10, 14, 24, 0.95) 100%);
-      border: 3px solid rgba(235, 68, 92, 0.72);
-      box-shadow: 0 0 30px rgba(217, 56, 78, 0.18), inset 0 1px 0 rgba(255, 160, 175, 0.24);
+        radial-gradient(circle at 26% 42%, rgba(190, 24, 54, 0.24) 0%, transparent 56%),
+        radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+        linear-gradient(160deg, rgba(24, 10, 20, 0.94) 0%, rgba(8, 13, 24, 0.96) 100%);
+      border: 3px solid rgba(244, 63, 94, 0.82);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.22), inset 0 1px 0 rgba(255, 180, 192, 0.24);
       overflow: hidden;
-      animation: promoGlow 5.4s ease-in-out infinite alternate;
+      animation: promoGlow 5s ease-in-out infinite alternate;
     }
     .promo-card::after {
       content: '';
@@ -609,135 +799,217 @@
       left: -140%;
       width: 60%;
       height: 140%;
-      background: linear-gradient(
-        108deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.08) 40%,
-        rgba(255, 255, 255, 0.28) 50%,
-        rgba(255, 255, 255, 0.08) 60%,
-        transparent 80%
-      );
-      animation: cardWhiteSweep 5.2s ease-in-out infinite;
+      background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.07) 60%, transparent 80%);
+      animation: cardWhiteSweep 5.6s ease-in-out infinite;
       pointer-events: none;
       z-index: 2;
     }
     @keyframes promoGlow {
-      0% { border-color: rgba(217, 56, 78, 0.6); box-shadow: 0 0 20px rgba(217, 56, 78, 0.16); }
-      100% { border-color: rgba(255, 102, 122, 0.95); box-shadow: 0 0 36px rgba(217, 56, 78, 0.3); }
+      0% { border-color: rgba(225, 29, 72, 0.68); box-shadow: 0 0 20px rgba(225, 29, 72, 0.18); }
+      100% { border-color: rgba(255, 92, 118, 0.96); box-shadow: 0 0 36px rgba(244, 63, 94, 0.34); }
     }
 
+    /* Стильная реалистичная Луна на фоне ночного блока (стиль Rave by Buster) */
+    .promo-moon-bg {
+      position: absolute;
+      top: -28px;
+      right: 175px;
+      width: 224px;
+      height: 224px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 1;
+      animation: moonFloat 7s ease-in-out infinite alternate;
+    }
+    @keyframes moonFloat {
+      0% { transform: translateY(0px) rotate(-3deg); opacity: 0.38; }
+      100% { transform: translateY(-6px) rotate(2deg); opacity: 0.48; }
+    }
+
+    /* Зелёная диагональная ленточка «УЖЕ В ПРОДАЖЕ» в левом верхнем углу */
+    .promo-corner-ribbon {
+      position: absolute;
+      top: 30px;
+      left: -44px;
+      width: 226px;
+      padding: 7px 0 7px 14px;
+      background: linear-gradient(135deg, #16a34a 0%, #10b981 52%, #059669 100%);
+      border-top: 2px solid #86efac;
+      border-bottom: 2px solid #86efac;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(-34deg);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.65);
+      text-shadow: 0 1px 4px rgba(0, 40, 16, 0.7);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* Чистая верхняя строка с выделенным заголовком ПАКЕТ «ГРЕХ НЕ ВЗЯТЬ» */
     .promo-top-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: center;
       margin-bottom: 12px;
-    }
-    .promo-badges-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .soon-pill {
       position: relative;
-      overflow: hidden;
+      z-index: 4;
+    }
+    .promo-title-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 6px 20px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #e0324a 0%, #b52036 100%);
-      color: #fff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 20px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transform: rotate(-2.5deg);
-      box-shadow: 0 4px 16px rgba(224, 50, 74, 0.42);
-    }
-    .soon-pill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      left: -130%;
-      width: 75%;
-      background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.35) 60%, transparent 85%);
-      animation: badgeSheen 3.4s ease-in-out infinite;
+      gap: 10px;
+      padding: 7px 26px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(225, 29, 72, 0.28) 100%);
+      border: 2px solid rgba(134, 239, 172, 0.62);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     .promo-subtitle {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 21px;
-      letter-spacing: 0.08em;
-      color: #70ccff;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.07em;
+      color: #ecfdf5;
       text-transform: uppercase;
     }
 
-    /* Центральная строка акции: НОЧЬ 499 ₽ в одну строку + время справа */
+    /* Центральная строка акции: НОЧЬ + чёткая зачёркнутая 1000₽ + бритвенно-чёткая 499₽ */
     .promo-main-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 6px;
+      gap: 14px;
+      margin-bottom: 4px;
+      padding-left: 22px;
+      position: relative;
+      z-index: 4;
     }
     .promo-price-line {
       display: flex;
-      align-items: baseline;
-      gap: 14px;
+      align-items: center;
+      gap: 16px;
       white-space: nowrap;
     }
     .promo-word {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 52px;
+      font-size: 38px;
       line-height: 1;
       color: #f4f8ff;
       letter-spacing: 0.02em;
     }
-    .promo-amount {
+    .promo-price-compare {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .promo-old-price {
+      position: relative;
+      display: inline-block;
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 68px;
+      font-size: 30px;
       line-height: 1;
-      color: #ff4f66;
-      text-shadow: 0 0 22px rgba(255, 79, 102, 0.42);
-      white-space: nowrap;
+      color: #e2e8f0;
+      opacity: 0.95;
+      padding: 2px 6px;
+      transform: translateY(-6px);
+      font-variant-numeric: tabular-nums;
     }
+    .promo-old-price::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      height: 4px;
+      background: #ff2644;
+      border-radius: 2px;
+      transform: translateY(-50%) rotate(-12deg);
+    }
+    /* Чёткие цифры 499₽ без размытого красного пятна */
+    .promo-amount {
+      font-family: 'Unbounded', 'Russo One', sans-serif;
+      font-weight: 900;
+      font-size: 78px;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #ff2a48;
+      text-shadow: 0 4px 0 #450a14, 0 0 10px rgba(255, 42, 72, 0.35);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
     .promo-details {
       text-align: right;
-      line-height: 1.35;
+      line-height: 1.24;
+      max-width: 280px;
     }
     .promo-time {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 24px;
-      color: #56d8f5;
+      font-weight: 900;
+      font-size: 27px;
+      color: #7dd3fc;
       letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .promo-hall {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #facc15;
+      text-transform: uppercase;
+      margin-top: 4px;
+      text-shadow: 0 2px 6px rgba(120, 53, 15, 0.55);
     }
     .promo-cond {
-      font-size: 16px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-top: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #facc15;
+      text-transform: uppercase;
+      margin-top: 5px;
+      line-height: 1.28;
+    }
+    .promo-cond-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #0b1120;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
     }
 
-    /* Карточки подарков: Coca-Cola 1 л и PlayStation 5 (3D-вылет как на референсе) */
+    /* Карточки подарков */
     .gifts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 22px;
+      gap: 16px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 4;
     }
     .gift-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 108px;
-      padding: 12px 18px 12px 14px;
-      border-radius: 18px;
-      border: 3px solid transparent;
+      min-height: 92px;
+      padding: 8px 16px 8px 12px;
+      border-radius: 16px;
+      border: 2.5px solid transparent;
       background:
         linear-gradient(155deg, rgba(11, 20, 38, 0.96) 0%, rgba(8, 14, 28, 0.98) 100%) padding-box,
         linear-gradient(125deg, #ff3d58 0%, #c4305c 38%, #38bdf8 100%) border-box;
@@ -751,10 +1023,10 @@
         linear-gradient(125deg, #ff3d58 0%, #7d3c84 44%, #56ccf2 100%) border-box;
     }
     .gift-icon {
-      width: 84px;
-      height: 138px;
-      margin-top: -34px;
-      margin-bottom: -8px;
+      width: 72px;
+      height: 118px;
+      margin-top: -26px;
+      margin-bottom: -6px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -771,33 +1043,46 @@
       filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.72));
     }
     .gift-card--ps5 .gift-icon {
-      width: 128px;
-      height: 140px;
-      margin-top: -36px;
-      margin-bottom: -8px;
+      width: 112px;
+      height: 122px;
+      margin-top: -28px;
+      margin-bottom: -6px;
       margin-left: -6px;
       animation-delay: 1.1s;
     }
     @keyframes giftFloat {
       0% { transform: translateY(0px); }
-      100% { transform: translateY(-6px); }
+      100% { transform: translateY(-5px); }
+    }
+    .gift-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #f43f5e;
+      text-transform: lowercase;
+      margin-bottom: 2px;
+    }
+    .gift-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.15;
+      color: #ffffff;
     }
 
     /* =========================================================
-       СИНЯЯ ТЕМА (ВАРИАНТ ПО РЕФЕРЕНСУ — ?theme=blue)
+       СИНЯЯ ТЕМА (ПО УМОЛЧАНИЮ — ?theme=blue)
        ========================================================= */
     .tv-frame.theme-blue {
       background:
-        radial-gradient(circle at 78% 12%, rgba(28, 114, 212, 0.18) 0%, transparent 48%),
-        radial-gradient(circle at 14% 50%, rgba(22, 92, 186, 0.16) 0%, transparent 50%),
-        radial-gradient(circle at 68% 88%, rgba(190, 34, 58, 0.14) 0%, transparent 44%),
-        linear-gradient(175deg, #060b16 0%, #050912 52%, #070c18 100%);
-    }
-    .tv-frame.theme-blue .ambient-orb--2 {
-      background: rgba(34, 126, 232, 0.12);
+        radial-gradient(ellipse at 78% 10%, rgba(34, 134, 242, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse at 16% 48%, rgba(72, 64, 198, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 72% 88%, rgba(190, 34, 58, 0.16) 0%, transparent 44%),
+        linear-gradient(175deg, #050a18 0%, #040814 52%, #070b1a 100%);
     }
     .tv-frame.theme-blue .price-sidebar {
-      background: linear-gradient(180deg, rgba(5, 13, 28, 0.98) 0%, rgba(3, 8, 18, 0.99) 50%, rgba(5, 13, 28, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(5, 13, 28, 0.96) 0%, rgba(3, 8, 18, 0.99) 50%, rgba(5, 13, 28, 0.96) 100%);
       border-right-color: rgba(74, 172, 255, 0.55);
     }
     .tv-frame.theme-blue .sidebar-beam {
@@ -815,26 +1100,11 @@
       animation: priceBreathBlue 5.2s ease-in-out infinite alternate;
     }
     @keyframes priceBreathBlue {
-      0% {
-        -webkit-text-stroke-color: #2c86e8;
-        filter: drop-shadow(0 0 14px rgba(37, 120, 212, 0.36));
-      }
-      100% {
-        -webkit-text-stroke-color: #7ccdff;
-        filter: drop-shadow(0 0 28px rgba(108, 194, 255, 0.64));
-      }
+      0% { -webkit-text-stroke-color: #2c86e8; filter: drop-shadow(0 0 14px rgba(37, 120, 212, 0.36)); }
+      100% { -webkit-text-stroke-color: #7ccdff; filter: drop-shadow(0 0 28px rgba(108, 194, 255, 0.64)); }
     }
     .tv-frame.theme-blue .price-word-shine {
-      background: linear-gradient(
-        0deg,
-        transparent 0%,
-        transparent 34%,
-        rgba(220, 244, 255, 0.6) 44%,
-        #ffffff 50%,
-        rgba(220, 244, 255, 0.6) 56%,
-        transparent 66%,
-        transparent 100%
-      );
+      background: linear-gradient(0deg, transparent 0%, transparent 34%, rgba(220, 244, 255, 0.6) 44%, #ffffff 50%, rgba(220, 244, 255, 0.6) 56%, transparent 66%, transparent 100%);
       background-size: 100% 260%;
       -webkit-background-clip: text;
       background-clip: text;
@@ -848,39 +1118,35 @@
       border-color: rgba(74, 172, 255, 0.52);
     }
     .tv-frame.theme-blue .zone-card {
-      border-color: rgba(74, 172, 255, 0.46);
-      padding: 20px 24px 18px 24px;
+      border-color: rgba(74, 172, 255, 0.48);
+      padding: 18px 22px 18px 22px;
     }
     .tv-frame.theme-blue .zone-top-bar {
       display: flex;
       justify-content: center;
       border-bottom: none;
       padding-bottom: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    .tv-frame.theme-blue .zone-top-bar .col-head {
-      display: none;
-    }
+    .tv-frame.theme-blue .zone-top-bar .col-head { display: none; }
     .tv-frame.theme-blue .zone-badge {
       background: linear-gradient(135deg, #16528f 0%, #0d3460 100%);
       border-color: rgba(116, 198, 255, 0.68);
       color: #e6f4ff;
-      padding: 9px 30px;
+      padding: 8px 28px;
+      font-size: 22px;
       box-shadow: 0 4px 18px rgba(14, 72, 138, 0.45);
     }
     .tv-frame.theme-blue .ps5-header-bar {
       justify-content: center;
       margin-bottom: 14px;
     }
-    .tv-frame.theme-blue .ps5-note {
-      display: none;
-    }
+    .tv-frame.theme-blue .ps5-note { display: none; }
 
-    /* Двухколоночная сетка по референсу для синей темы */
     .ref-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 22px;
       position: relative;
     }
     .ref-cols::before {
@@ -895,11 +1161,11 @@
     .ref-col-head {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.08em;
       color: #a9ccf0;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-left: 4px;
     }
     .ref-col-list {
@@ -913,8 +1179,8 @@
       gap: 10px;
     }
     .ref-pill {
-      min-width: 168px;
-      border-radius: 12px;
+      min-width: 162px;
+      border-radius: 11px;
       overflow: hidden;
       background: linear-gradient(135deg, #165494 0%, #0f3d70 100%);
       border: 2px solid rgba(112, 196, 255, 0.52);
@@ -954,9 +1220,9 @@
       text-transform: uppercase;
     }
     .ref-pill-sub {
-      padding: 4px 10px;
-      background: rgba(6, 22, 46, 0.72);
-      font-size: 12px;
+      padding: 3px 9px;
+      background: rgba(6, 22, 46, 0.74);
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: #9ec8f2;
@@ -966,51 +1232,28 @@
     .ref-dots {
       flex: 1;
       height: 2px;
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(124, 192, 255, 0.48) 0 5px,
-        transparent 5px 11px
-      );
+      background-image: repeating-linear-gradient(90deg, rgba(124, 192, 255, 0.48) 0 5px, transparent 5px 11px);
       background-size: 22px 2px;
       animation: dotsFlow 1.8s linear infinite;
     }
-    @keyframes dotsFlow {
-      from { background-position: 0 0; }
-      to { background-position: 22px 0; }
-    }
+    @keyframes dotsFlow { from { background-position: 0 0; } to { background-position: 22px 0; } }
     .ref-price {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 27px;
+      font-size: 28px;
       line-height: 1;
       color: #f4f9ff;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
       text-shadow: 0 0 10px rgba(72, 168, 255, 0.25);
     }
     .ref-ps5-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .gift-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #f43f5e;
-      text-transform: lowercase;
-      margin-bottom: 3px;
-      text-shadow: 0 0 12px rgba(244, 63, 94, 0.35);
-    }
-    .gift-name {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 22px;
-      line-height: 1.16;
-      color: #ffffff;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 20px;
+      align-items: center;
     }
 
-    /* Уведомление Toast */
     .toast-box {
       position: fixed;
       top: 22px;
@@ -1029,12 +1272,8 @@
       pointer-events: none;
       transition: all 0.25s ease;
     }
-    .toast-box.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Скроллбар модального окна */
     .custom-scroll::-webkit-scrollbar { width: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: #070d18; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #234066; border-radius: 6px; }
@@ -1044,13 +1283,43 @@
   <div class="tv-stage">
     <div id="tv-rotate-wrapper" class="tv-rotate-wrapper">
       <div id="tv-frame" class="tv-frame">
-        <!-- Фоновая сетка, плавающие ауры и canvas-частицы -->
+        <!-- Фоновая сетка, космические туманности и звёзды с метеоритами -->
         <div class="bg-grid"></div>
         <div class="ambient-orb ambient-orb--1"></div>
         <div class="ambient-orb ambient-orb--2"></div>
+        <div class="ambient-orb ambient-orb--3"></div>
         <canvas id="particles-canvas" width="1080" height="1920"></canvas>
 
-        <!-- ЛЕВАЯ КОЛОНКА: СИНИЙ КОНТУРНЫЙ PRICE + ЧАСЫ -->
+        <!-- ЖИВАЯ ФОТОРЕАЛИСТИЧНАЯ ЕЛЬ-ГИРЛЯНДА СВЕРХУ (ШИШКИ, ШАРЫ, ЛЕДЕНЦЫ, НОСОК) -->
+        <div class="ny-top-garland-wrap" aria-hidden="true">
+          <img class="ny-top-garland-img" src="./assets/garland-top.webp" alt="" />
+        </div>
+
+        <!-- БОКОВЫЕ ЖИВЫЕ ХВОЙНЫЕ ВЕТКИ, ОКУТЫВАЮЩИЕ ПРАЙС (БЕЗ ПЕРЕКРЫТИЯ ЦИФР) -->
+        <img class="ny-side-branch ny-side-branch--right-mid" src="./assets/branch-side.webp" alt="" aria-hidden="true" />
+        <img class="ny-side-branch ny-side-branch--right-low" src="./assets/branch-side.webp" alt="" aria-hidden="true" />
+        <img class="ny-side-branch ny-side-branch--left-mid" src="./assets/branch-side.webp" alt="" aria-hidden="true" />
+
+        <!-- МИГАЮЩИЕ ОГОНЬКИ ГИРЛЯНДЫ ПОВЕРХ ЖИВОЙ ХВОИ -->
+        <div class="ny-lights-overlay" aria-hidden="true">
+          <span class="ny-led ny-led--a" style="left: 58px; top: 64px; --led-color: #fde047;"></span>
+          <span class="ny-led ny-led--b" style="left: 145px; top: 96px; --led-color: #fb7185;"></span>
+          <span class="ny-led ny-led--c" style="left: 236px; top: 74px; --led-color: #fde047;"></span>
+          <span class="ny-led ny-led--d" style="left: 342px; top: 112px; --led-color: #38bdf8;"></span>
+          <span class="ny-led ny-led--a" style="left: 428px; top: 80px; --led-color: #fde047;"></span>
+          <span class="ny-led ny-led--b" style="left: 522px; top: 52px; --led-color: #4ade80;"></span>
+          <span class="ny-led ny-led--c" style="left: 618px; top: 64px; --led-color: #fde047;"></span>
+          <span class="ny-led ny-led--d" style="left: 716px; top: 110px; --led-color: #fb7185;"></span>
+          <span class="ny-led ny-led--a" style="left: 816px; top: 120px; --led-color: #fde047;"></span>
+          <span class="ny-led ny-led--b" style="left: 912px; top: 100px; --led-color: #38bdf8;"></span>
+          <span class="ny-led ny-led--c" style="left: 1014px; top: 72px; --led-color: #fde047;"></span>
+          <!-- Огоньки на боковых ветках -->
+          <span class="ny-led ny-led--d" style="left: 1054px; top: 700px; --led-color: #fde047;"></span>
+          <span class="ny-led ny-led--a" style="left: 1052px; top: 820px; --led-color: #fb7185;"></span>
+          <span class="ny-led ny-led--b" style="left: 1056px; top: 1365px; --led-color: #fde047;"></span>
+        </div>
+
+        <!-- ЛЕВАЯ КОЛОНКА: КОНТУРНЫЙ PRICE + ЧАСЫ -->
         <aside class="price-sidebar">
           <div class="sidebar-beam"></div>
           <div class="sidebar-beam sidebar-beam--up"></div>
@@ -1075,13 +1344,12 @@
               <h1 id="board-title" class="main-title">ПРАЙС-ЛИСТ</h1>
               <div class="status-pill">
                 <span class="status-dot"></span>
-                <span id="board-subtitle">ONLINE • АКТУАЛЬНЫЕ ТАРИФЫ КЛУБА</span>
+                <span id="board-subtitle">ONLINE • НОВОГОДНИЕ ТАРИФЫ КЛУБА</span>
               </div>
             </div>
 
-            <!-- Логотип E-G (только в правом верхнем углу) -->
+            <!-- Логотип E-G -->
             <div id="club-logo-container" class="club-logo-box" title="Логотип клуба">
-              <!-- Векторный логотип E-G по умолчанию -->
               <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="egShield" x1="20" y1="15" x2="180" y2="185" gradientUnits="userSpaceOnUse">
@@ -1094,23 +1362,17 @@
                     <stop offset="100%" stop-color="#071122"/>
                   </linearGradient>
                 </defs>
-                <!-- Щит -->
                 <path d="M100 12 L166 48 L158 112 L176 104 L172 162 L124 166 L100 186 L76 166 L28 162 L24 104 L42 112 L34 48 Z"
                       fill="url(#egBody)" stroke="url(#egShield)" stroke-width="5.5" stroke-linejoin="round"/>
-                <!-- Молнии -->
                 <path d="M52 60 L60 72 L53 74 L61 88" stroke="#60d5ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M148 60 L140 72 L147 74 L139 88" stroke="#60d5ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Геймер в капюшоне и наушниках -->
                 <path d="M72 64 C72 44, 128 44, 128 64" stroke="#8ce0ff" stroke-width="5" stroke-linecap="round"/>
                 <rect x="65" y="57" width="10" height="22" rx="4" fill="#60d5ff"/>
                 <rect x="125" y="57" width="10" height="22" rx="4" fill="#60d5ff"/>
-                <!-- Капюшон и плечи -->
                 <path d="M100 48 C82 54, 72 72, 62 96 L78 106 L86 96 L100 108 L114 96 L122 106 L138 96 C128 72, 118 54, 100 48 Z"
                       fill="#143256" stroke="#7cd6ff" stroke-width="3.5" stroke-linejoin="round"/>
-                <!-- Светящиеся глаза -->
                 <path d="M87 72 L96 76 L89 79 Z" fill="#8ce8ff"/>
                 <path d="M113 72 L104 76 L111 79 Z" fill="#8ce8ff"/>
-                <!-- Нижняя плашка E — G -->
                 <path d="M38 118 H162 V154 L122 158 L100 172 L78 158 L38 154 Z" fill="#091628" stroke="#3898ec" stroke-width="2.5"/>
                 <text x="58" y="147" fill="#68d2ff" font-family="Russo One, sans-serif" font-size="30" text-anchor="middle">E</text>
                 <path d="M78 138 H90 L96 130 L103 145 L110 135 L115 138 H122" stroke="#78daff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1119,7 +1381,7 @@
             </div>
           </header>
 
-          <!-- БЛОК 1: PC • ОБЫЧНЫЙ ЗАЛ -->
+          <!-- БЛОК 1: PC • ОБЫЧНЫЙ ЗАЛ (+ КРУПНЫЙ ОБЩИЙ ПАКЕТ 18 ЧАСОВ) -->
           <section class="zone-card">
             <div class="zone-top-bar">
               <div id="std-title" class="zone-badge">PC • ОБЫЧНЫЙ ЗАЛ</div>
@@ -1133,6 +1395,7 @@
               </div>
             </div>
             <div id="std-list" class="tariff-list"></div>
+            <div id="special-pack-container"></div>
           </section>
 
           <!-- БЛОК 2: PC • VIP ЗАЛ -->
@@ -1158,25 +1421,39 @@
               <div id="ps5-note" class="ps5-note">4K TV • DualSense • 2 геймпада</div>
             </div>
             <div id="ps5-grid" class="ps5-grid"></div>
+            <div id="ps5-promo-container"></div>
           </section>
 
-          <!-- БЛОК 4: АКЦИЯ (КРАСНЫЙ АКЦЕНТ + COCA-COLA И PS5) -->
+          <!-- БЛОК 4: АКЦИЯ ПАКЕТ «ГРЕХ НЕ ВЗЯТЬ» (УГОЛОК + ЛУНА + СТАНДАРТ) -->
           <footer class="promo-card">
+            <!-- Ленточка «УЖЕ В ПРОДАЖЕ» в левом верхнем углу -->
+            <div id="promo-badge" class="promo-corner-ribbon">УЖЕ В ПРОДАЖЕ</div>
+
+            <!-- Стильная Луна в фоне ночного пакета -->
+            <img class="promo-moon-bg" src="./assets/moon.webp" alt="" aria-hidden="true" />
+
+            <!-- Выделенный заголовок пакета по центру -->
             <div class="promo-top-row">
-              <div class="promo-badges-left">
-                <span id="promo-badge" class="soon-pill">СКОРО</span>
-                <span id="promo-subtitle" class="promo-subtitle">АКЦИЯ • ПАКЕТ «НОЧЬ»</span>
+              <div class="promo-title-pill">
+                <span id="promo-subtitle" class="promo-subtitle">ПАКЕТ «ГРЕХ НЕ ВЗЯТЬ»</span>
               </div>
             </div>
 
             <div class="promo-main-row">
               <div class="promo-price-line">
                 <span id="promo-word" class="promo-word">НОЧЬ</span>
-                <span id="promo-amount" class="promo-amount">499 ₽</span>
+                <div class="promo-price-compare">
+                  <span id="promo-old-amount" class="promo-old-price">1000₽</span>
+                  <span id="promo-amount" class="promo-amount">499₽</span>
+                </div>
               </div>
               <div class="promo-details">
-                <div id="promo-time" class="promo-time">00:00 – 10:00</div>
-                <div id="promo-cond" class="promo-cond">будни • обычный зал</div>
+                <div id="promo-time" class="promo-time">00:00 – 08:00</div>
+                <div id="promo-hall" class="promo-hall">СТАНДАРТ</div>
+                <div class="promo-cond">
+                  <span class="promo-cond-badge">ВАЖНО:</span><br />
+                  <span id="promo-cond">АКЦИЯ ДЕЙСТВУЕТ НА 1 ЧЕЛОВЕКА!</span>
+                </div>
               </div>
             </div>
 
@@ -1187,7 +1464,6 @@
                 <div id="gift-icon-cola" class="gift-icon">
                   <svg viewBox="0 0 96 156" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <!-- Основная жидкость Coca-Cola с объёмным боковым затемнением -->
                       <linearGradient id="colaBodyGrad" x1="16" y1="78" x2="80" y2="78" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#140302"/>
                         <stop offset="16%" stop-color="#4e1207"/>
@@ -1196,20 +1472,17 @@
                         <stop offset="76%" stop-color="#2c0804"/>
                         <stop offset="100%" stop-color="#0e0202"/>
                       </linearGradient>
-                      <!-- Тёплая карамельная подсветка сквозь бутылку -->
                       <radialGradient id="colaAmberGlow" cx="44%" cy="50%" r="48%">
                         <stop offset="0%" stop-color="#d94e14" stop-opacity="0.72"/>
                         <stop offset="55%" stop-color="#7c1d0a" stop-opacity="0.32"/>
                         <stop offset="100%" stop-color="#140302" stop-opacity="0"/>
                       </radialGradient>
-                      <!-- Стеклянное горлышко с воздухом -->
                       <linearGradient id="colaNeckGlass" x1="30" y1="20" x2="66" y2="44" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
                         <stop offset="28%" stop-color="#e2e8f0" stop-opacity="0.36"/>
                         <stop offset="68%" stop-color="#94a3b8" stop-opacity="0.18"/>
                         <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
                       </linearGradient>
-                      <!-- Крышка с 3D-светом -->
                       <linearGradient id="colaCapGrad" x1="35" y1="10" x2="61" y2="10" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#8e0a17"/>
                         <stop offset="24%" stop-color="#e3182d"/>
@@ -1217,7 +1490,6 @@
                         <stop offset="74%" stop-color="#d41225"/>
                         <stop offset="100%" stop-color="#730712"/>
                       </linearGradient>
-                      <!-- Фирменная красная этикетка с цилиндрическим градиентом -->
                       <linearGradient id="colaLabelGrad" x1="18" y1="80" x2="78" y2="80" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#7a0713"/>
                         <stop offset="18%" stop-color="#d41124"/>
@@ -1226,7 +1498,6 @@
                         <stop offset="84%" stop-color="#b50d1e"/>
                         <stop offset="100%" stop-color="#690510"/>
                       </linearGradient>
-                      <!-- Глянцевый вертикальный блик пластика -->
                       <linearGradient id="colaSpecLeft" x1="25" y1="20" x2="32" y2="144" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
                         <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
@@ -1236,55 +1507,22 @@
                         <path d="M36 22 H60 L63 32 C70 40, 76 50, 77 62 V96 C77 104, 74 111, 75 119 C76 127, 77 136, 73 144 C70 149, 64 152, 59 151 C56 150, 53 152, 48 152 C43 152, 40 150, 37 151 C32 152, 26 149, 23 144 C19 136, 20 127, 21 119 C22 111, 19 104, 19 96 V62 C20 50, 26 40, 33 32 L36 22 Z"/>
                       </clipPath>
                     </defs>
-
-                    <!-- Мягкая тень под бутылкой -->
                     <ellipse cx="48" cy="151" rx="24" ry="4" fill="#000000" opacity="0.52"/>
-
-                    <!-- Рифлёная красная крышка + кольцо контроля вскрытия -->
                     <rect x="36" y="4" width="24" height="12" rx="3" fill="url(#colaCapGrad)"/>
                     <rect x="35" y="15" width="26" height="3.5" rx="1.5" fill="#c71022"/>
                     <rect x="37" y="18.5" width="22" height="3.5" rx="1.5" fill="#e2e8f0" opacity="0.65"/>
-                    <path d="M39 5.5 V14.5 M42.5 5.5 V14.5 M46 5.5 V14.5 M49.5 5.5 V14.5 M53 5.5 V14.5 M56.5 5.5 V14.5" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-                    <path d="M39 6 H57" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-linecap="round"/>
-
-                    <!-- Всё тело бутылки внутри аккуратной маски силуэта -->
                     <g clip-path="url(#colaSilhouetteClip)">
-                      <!-- Верхнее прозрачное стекло до уровня напитка -->
                       <rect x="18" y="21" width="60" height="25" fill="url(#colaNeckGlass)"/>
-                      <!-- Тёмно-карамельный напиток -->
                       <rect x="18" y="38" width="60" height="116" fill="url(#colaBodyGrad)"/>
                       <ellipse cx="46" cy="112" rx="22" ry="30" fill="url(#colaAmberGlow)"/>
-                      <!-- Пенка / мениск на поверхности колы -->
                       <ellipse cx="48" cy="39" rx="19" ry="3.2" fill="#9c3818" opacity="0.88"/>
-                      <ellipse cx="46" cy="38.5" rx="14" ry="1.6" fill="#f59e0b" opacity="0.38"/>
-
-                      <!-- Красная этикетка Coca-Cola с объёмным загибом -->
                       <rect x="18" y="61" width="60" height="41" fill="url(#colaLabelGrad)"/>
-                      <rect x="18" y="61" width="60" height="1.5" fill="rgba(255,255,255,0.38)"/>
-                      <rect x="18" y="100.8" width="60" height="1.5" fill="rgba(0,0,0,0.45)"/>
-
-                      <!-- Тонкая белая динамическая волна на этикетке -->
                       <path d="M18 93 C30 85, 44 95, 58 90 C66 87, 72 86, 78 88" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.95"/>
-                      <path d="M18 95.8 C31 89, 45 97, 60 92.5 C67 90.5, 73 89.5, 78 91" stroke="rgba(255,255,255,0.35)" stroke-width="1" fill="none"/>
-
-                      <!-- Надпись CLASSIC + Coca-Cola -->
                       <text x="48" y="69.5" fill="rgba(255,255,255,0.92)" font-family="Montserrat, sans-serif" font-weight="800" font-size="5.8" letter-spacing="1.4" text-anchor="middle">CLASSIC</text>
-                      <text x="48" y="84.5" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14.5" text-anchor="middle" style="filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35));">Coca-Cola</text>
-
-                      <!-- Лепестковый рельеф дна ПЭТ-бутылки -->
-                      <path d="M31 128 C31 139, 34 147, 38 150" stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M48 129 V151" stroke="rgba(0,0,0,0.5)" stroke-width="2" stroke-linecap="round"/>
-                      <path d="M65 128 C65 139, 62 147, 58 150" stroke="rgba(0,0,0,0.55)" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M34 132 C34 140, 36 146, 39 148" stroke="rgba(255,255,255,0.16)" stroke-width="1.3" stroke-linecap="round"/>
-                      <path d="M62 132 C62 140, 60 146, 57 148" stroke="rgba(255,255,255,0.12)" stroke-width="1.3" stroke-linecap="round"/>
-
-                      <!-- Глянцевые 3D-блики по левой и правой стороне бутылки -->
+                      <text x="48" y="84.5" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14.5" text-anchor="middle">Coca-Cola</text>
                       <path d="M38 23 L35 33 C29 41, 25 50, 25 60 V142" stroke="url(#colaSpecLeft)" stroke-width="4.2" stroke-linecap="round"/>
-                      <path d="M42 23 L40 32 C35 39, 32 48, 32 58 V138" stroke="rgba(255,255,255,0.18)" stroke-width="1.8" stroke-linecap="round"/>
                       <path d="M60 24 L63 34 C68 42, 71 50, 71 60 V140" stroke="rgba(255,255,255,0.28)" stroke-width="2.2" stroke-linecap="round"/>
                     </g>
-
-                    <!-- Чёткий световой ободок по контуру бутылки -->
                     <path d="M36 22 H60 L63 32 C70 40, 76 50, 77 62 V96 C77 104, 74 111, 75 119 C76 127, 77 136, 73 144 C70 149, 64 152, 59 151 C56 150, 53 152, 48 152 C43 152, 40 150, 37 151 C32 152, 26 149, 23 144 C19 136, 20 127, 21 119 C22 111, 19 104, 19 96 V62 C20 50, 26 40, 33 32 L36 22 Z"
                           stroke="rgba(255,255,255,0.28)" stroke-width="1.2" fill="none"/>
                   </svg>
@@ -1300,20 +1538,17 @@
                 <div id="gift-icon-ps5" class="gift-icon">
                   <svg viewBox="0 0 162 156" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <!-- Левая изогнутая белая панель PS5 Slim -->
                       <linearGradient id="ps5PlateFront" x1="58" y1="12" x2="112" y2="142" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#ffffff"/>
                         <stop offset="48%" stop-color="#f2f6fc"/>
                         <stop offset="82%" stop-color="#d7e3f1"/>
                         <stop offset="100%" stop-color="#b8c8dc"/>
                       </linearGradient>
-                      <!-- Правая панель PS5 (с тенью от корпуса) -->
                       <linearGradient id="ps5PlateBack" x1="118" y1="14" x2="148" y2="140" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#eef4fc"/>
                         <stop offset="58%" stop-color="#cbd8e8"/>
                         <stop offset="100%" stop-color="#9fb3ca"/>
                       </linearGradient>
-                      <!-- Глянцевая чёрная сердцевина PS5 -->
                       <linearGradient id="ps5BlackCore" x1="100" y1="12" x2="134" y2="140" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#05080f"/>
                         <stop offset="35%" stop-color="#1e293b"/>
@@ -1321,98 +1556,44 @@
                         <stop offset="72%" stop-color="#0f172a"/>
                         <stop offset="100%" stop-color="#03060c"/>
                       </linearGradient>
-                      <!-- Неоновая голубая полоска PS5 -->
                       <linearGradient id="ps5LedGlow" x1="108" y1="18" x2="108" y2="128" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#7dd3fc"/>
                         <stop offset="45%" stop-color="#38bdf8"/>
                         <stop offset="100%" stop-color="#2563eb"/>
                       </linearGradient>
-                      <!-- Белый корпус DualSense -->
                       <linearGradient id="dsShellGrad" x1="14" y1="90" x2="78" y2="146" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#ffffff"/>
                         <stop offset="55%" stop-color="#eaf0f8"/>
                         <stop offset="100%" stop-color="#c3d1e2"/>
                       </linearGradient>
-                      <!-- Тёмная центральная вставка DualSense -->
                       <linearGradient id="dsBlackTrim" x1="24" y1="106" x2="68" y2="136" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#1e293b"/>
                         <stop offset="100%" stop-color="#060911"/>
                       </linearGradient>
                     </defs>
-
-                    <!-- Круглая подставка PS5 и тень -->
                     <ellipse cx="106" cy="143" rx="40" ry="6.5" fill="#000000" opacity="0.58"/>
                     <ellipse cx="106" cy="141" rx="34" ry="4.8" fill="#0b1220" stroke="rgba(148,197,255,0.3)" stroke-width="1.2"/>
-
-                    <!-- Правая белая панель PS5 (с характерным изгибом дисковода) -->
                     <path d="M120 13 L143 17 C140 50, 147 86, 143 139 L121 141 Z" fill="url(#ps5PlateBack)" stroke="rgba(255,255,255,0.45)" stroke-width="0.8"/>
-                    <!-- Прорезь дисковода на правой панели -->
-                    <path d="M139 74 L138 112" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-
-                    <!-- Глянцевая чёрная сердцевина -->
                     <path d="M101 13 C112 11, 122 14, 128 19 C125 56, 124 96, 124 140 L99 141 Z" fill="url(#ps5BlackCore)"/>
-                    <!-- Вентиляционные рёбра сверху чёрной сердцевины -->
-                    <path d="M111 22 L123 24 M111 27 L123 29 M111 32 L123 34 M111 37 L123 39" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-linecap="round"/>
-                    <!-- Яркий вертикальный блик на чёрном глянце -->
-                    <path d="M118 22 C116 58, 115 96, 115 132" stroke="rgba(255,255,255,0.24)" stroke-width="2.4" stroke-linecap="round"/>
-
-                    <!-- Свечение голубого LED-индикатора PS5 -->
-                    <path d="M106 16 C109 52, 108 94, 106 135" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" opacity="0.28"/>
                     <path d="M106 16 C109 52, 108 94, 106 135" stroke="url(#ps5LedGlow)" stroke-width="2.4" stroke-linecap="round"/>
-
-                    <!-- Левая лицевая белая крыловидная панель PS5 Slim -->
-                    <path d="M64 25 L103 6 C109 36, 111 84, 108 142 L61 138 C61 98, 61 58, 64 25 Z"
-                          fill="url(#ps5PlateFront)" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>
-                    <!-- Тонкий световой край левой панели -->
-                    <path d="M102.5 8 C108 38, 109.5 84, 107 140" stroke="#ffffff" stroke-width="1.6" opacity="0.9"/>
-                    <!-- Фирменная чёрная разделительная полоса PS5 Slim -->
+                    <path d="M64 25 L103 6 C109 36, 111 84, 108 142 L61 138 C61 98, 61 58, 64 25 Z" fill="url(#ps5PlateFront)" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>
                     <path d="M61.5 84 L109.2 69" stroke="#0f172a" stroke-width="2.8" opacity="0.88"/>
-                    <path d="M61.5 86.2 L109.2 71.2" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
-                    <!-- Мини-логотип PS в верхнем углу панели -->
-                    <path d="M71 33 V40 M71 33 C75 33, 75 37, 71 37" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
-
-                    <!-- Тень от геймпада на корпусе PS5 -->
                     <ellipse cx="48" cy="143" rx="34" ry="5.5" fill="#000000" opacity="0.55"/>
-
-                    <!-- Геймпад DualSense на переднем плане -->
                     <g transform="translate(2, 4)">
-                      <!-- Верхние курки L1/R1 -->
                       <path d="M21 91 C25 87, 32 86, 36 88" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
                       <path d="M73 91 C69 87, 62 86, 58 88" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-
-                      <!-- Основной белый эргономичный корпус DualSense -->
-                      <path d="M16 105 C18 91, 28 87, 47 88 C66 87, 76 91, 78 105 L84 131 C85 139, 76 144, 69 136 L62 123 H32 L25 136 C18 144, 9 139, 10 131 Z"
-                            fill="url(#dsShellGrad)" stroke="#cbd5e1" stroke-width="1.1"/>
-
-                      <!-- Чёрная нижняя вставка -->
+                      <path d="M16 105 C18 91, 28 87, 47 88 C66 87, 76 91, 78 105 L84 131 C85 139, 76 144, 69 136 L62 123 H32 L25 136 C18 144, 9 139, 10 131 Z" fill="url(#dsShellGrad)" stroke="#cbd5e1" stroke-width="1.1"/>
                       <path d="M26 108 H68 L62 125 H32 Z" fill="url(#dsBlackTrim)"/>
-
-                      <!-- Белый тачпад + неоновая голубая окантовка -->
                       <path d="M35 89 H59 L56.5 104 H37.5 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
                       <path d="M35.5 90 L37.5 103.5 M58.5 90 L56.5 103.5" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/>
-                      <!-- Динамик тачпада -->
-                      <circle cx="47" cy="111.5" r="1.2" fill="#475569"/>
-                      <circle cx="43.5" cy="111.5" r="0.9" fill="#475569"/>
-                      <circle cx="50.5" cy="111.5" r="0.9" fill="#475569"/>
-
-                      <!-- Аналоговые стики с 3D-ободком -->
                       <circle cx="36" cy="117.5" r="6" fill="#090e1a" stroke="#64748b" stroke-width="1.3"/>
-                      <circle cx="36" cy="117.5" r="3.4" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
                       <circle cx="58" cy="117.5" r="6" fill="#090e1a" stroke="#64748b" stroke-width="1.3"/>
-                      <circle cx="58" cy="117.5" r="3.4" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
-
-                      <!-- Крестовина D-pad -->
                       <rect x="22.5" y="98.5" width="3.2" height="10.5" rx="1.2" fill="#475569"/>
                       <rect x="18.8" y="102.2" width="10.5" height="3.2" rx="1.2" fill="#475569"/>
-
-                      <!-- Кнопки PlayStation справа -->
                       <circle cx="70" cy="99.5" r="1.9" fill="#475569"/>
                       <circle cx="70" cy="108" r="1.9" fill="#475569"/>
                       <circle cx="65.7" cy="103.8" r="1.9" fill="#475569"/>
                       <circle cx="74.3" cy="103.8" r="1.9" fill="#475569"/>
-
-                      <!-- Контурные линии рукояток -->
-                      <path d="M17 125 L23 135 M77 125 L71 135" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-linecap="round"/>
                     </g>
                   </svg>
                 </div>
@@ -1431,9 +1612,7 @@
   <!-- Toast уведомление -->
   <div id="toast-box" class="toast-box"></div>
 
-  <!-- =========================================================
-       МОДАЛЬНОЕ ОКНО РЕДАКТОРА И УДАЛЁННОГО JSON (КЛАВИША E)
-       ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО РЕДАКТОРА (КЛАВИША E) -->
   <div id="editor-modal" class="fixed inset-0 z-80 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" style="z-index: 100;">
     <div class="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-[#0a1220] border border-sky-500/35 shadow-2xl flex flex-col overflow-hidden text-slate-100">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-[#0d1729]">
@@ -1445,7 +1624,6 @@
       </div>
 
       <div class="p-5 overflow-y-auto custom-scroll space-y-5 text-sm">
-        <!-- Поворот экрана -->
         <div class="p-4 rounded-xl bg-[#0f1a2e] border border-sky-500/30 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sky-300 uppercase text-xs">Поворот экрана под телевизор</div>
@@ -1459,19 +1637,17 @@
           </select>
         </div>
 
-        <!-- Выбор темы (Красный / Синий) -->
         <div class="p-4 rounded-xl bg-[#0f1a2e] border border-sky-500/30 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sky-300 uppercase text-xs">Вариант оформления</div>
             <div class="text-xs text-slate-400 mt-0.5">Также работает через ссылку: <code>?theme=red</code> или <code>?theme=blue</code></div>
           </div>
           <select id="inp-theme" class="px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs font-bold text-slate-100 cursor-pointer">
-            <option value="red">Красный вариант (оригинал)</option>
-            <option value="blue">Синий вариант (по референсу)</option>
+            <option value="blue">Синий вариант (по умолчанию)</option>
+            <option value="red">Красный вариант</option>
           </select>
         </div>
 
-        <!-- Удалённая синхронизация через JSON -->
         <div class="p-4 rounded-xl bg-[#0f1a2e] border border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -1486,7 +1662,6 @@
                  class="w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-slate-100" />
         </div>
 
-        <!-- Основные заголовки и логотип -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="block">
             <span class="text-xs font-semibold text-slate-400">Боковое слово слева</span>
@@ -1511,7 +1686,6 @@
           </div>
         </div>
 
-        <!-- Фотографии подарков (Coca-Cola и PS5) -->
         <div class="p-3.5 rounded-xl bg-[#0f1a2e] border border-rose-500/30 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-rose-300 uppercase">Фото подарков в акции (Coca-Cola и PS5)</span>
@@ -1519,89 +1693,79 @@
               Сбросить фото
             </button>
           </div>
-          <p class="text-[11px] text-slate-400">
-            Можно загрузить сюда или просто положить файлы <code>cola.png</code> и <code>ps5.png</code> в репозиторий GitHub рядом с <code>index.html</code> — они подтянутся сами.
-          </p>
           <div class="flex flex-wrap items-center gap-2">
             <label class="px-3 py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 border border-rose-400/40 text-xs font-bold text-rose-200 cursor-pointer">
-              Загрузить фото Coca-Cola
+              Фото Coca-Cola
               <input id="inp-cola-file" type="file" accept="image/*" class="hidden" />
             </label>
             <label class="px-3 py-1.5 rounded-lg bg-sky-600/30 hover:bg-sky-600/50 border border-sky-400/40 text-xs font-bold text-sky-200 cursor-pointer">
-              Загрузить фото PS5
+              Фото PlayStation 5
               <input id="inp-ps5-file" type="file" accept="image/*" class="hidden" />
             </label>
           </div>
         </div>
 
-        <!-- Тарифы: Обычный зал -->
-        <div class="space-y-2">
+        <div class="space-y-3">
           <div class="text-xs font-bold text-sky-300 uppercase">PC • Обычный зал (Будни / Выходные)</div>
           <div id="editor-std-rows" class="space-y-2"></div>
         </div>
 
-        <!-- Тарифы: VIP зал -->
-        <div class="space-y-2">
+        <div class="space-y-3">
           <div class="text-xs font-bold text-sky-300 uppercase">PC • VIP зал (Будни / Выходные)</div>
           <div id="editor-vip-rows" class="space-y-2"></div>
         </div>
 
-        <!-- PlayStation 5 -->
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <label class="block">
+            <span class="text-xs font-semibold text-slate-400">Общий 18 часов</span>
+            <input id="inp-pack18-price" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
+          </label>
           <label class="block">
             <span class="text-xs font-semibold text-slate-400">PS5 — 1 час</span>
             <input id="inp-ps5-hour" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
           </label>
           <label class="block">
-            <span class="text-xs font-semibold text-slate-400">PS5 — Ночь</span>
+            <span class="text-xs font-semibold text-slate-400">PS5 — Ночь (новая)</span>
             <input id="inp-ps5-night" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
           </label>
         </div>
 
-        <!-- Блок Акции -->
-        <div class="p-4 rounded-xl bg-[#1a0d14] border border-rose-500/30 space-y-3">
-          <div class="text-xs font-bold text-rose-300 uppercase">Нижняя акция</div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <label class="block">
-              <span class="text-[11px] text-slate-400">Бейдж</span>
-              <input id="inp-promo-badge" type="text" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#080c15] border border-slate-700 text-xs text-white" />
-            </label>
-            <label class="block">
-              <span class="text-[11px] text-slate-400">Цена</span>
-              <input id="inp-promo-amount" type="text" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#080c15] border border-slate-700 text-xs text-white" />
-            </label>
-            <label class="block col-span-2 sm:col-span-1">
-              <span class="text-[11px] text-slate-400">Время</span>
-              <input id="inp-promo-time" type="text" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#080c15] border border-slate-700 text-xs text-white" />
-            </label>
-          </div>
+        <div class="grid grid-cols-2 gap-3">
           <label class="block">
-            <span class="text-[11px] text-slate-400">Условия</span>
-            <input id="inp-promo-cond" type="text" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#080c15] border border-slate-700 text-xs text-white" />
+            <span class="text-xs font-semibold text-slate-400">Бейдж акции</span>
+            <input id="inp-promo-badge" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
+          </label>
+          <label class="block">
+            <span class="text-xs font-semibold text-slate-400">Новая цена ночи</span>
+            <input id="inp-promo-amount" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
+          </label>
+          <label class="block">
+            <span class="text-xs font-semibold text-slate-400">Время акции</span>
+            <input id="inp-promo-time" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
+          </label>
+          <label class="block">
+            <span class="text-xs font-semibold text-slate-400">Условие акции</span>
+            <input id="inp-promo-cond" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-[#060c17] border border-slate-700 text-xs text-white" />
           </label>
         </div>
       </div>
 
-      <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0d1729] flex items-center justify-between gap-3">
-        <button id="reset-all-btn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-rose-900/50 text-xs font-bold text-slate-300 cursor-pointer">
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0d1729] flex items-center justify-between gap-2">
+        <button id="reset-all-btn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">
           Сбросить по умолчанию
         </button>
-        <button id="save-editor-btn" type="button" class="px-5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-extrabold text-white cursor-pointer">
-          Сохранить и применить
+        <button id="save-editor-btn" type="button" class="px-5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-xs font-extrabold text-slate-950 uppercase tracking-wider cursor-pointer">
+          Сохранить
         </button>
       </div>
     </div>
   </div>
 
   <script>
-    /* =========================================================
-       КОНФИГУРАЦИЯ И АКТУАЛЬНЫЕ ТАРИФЫ КЛУБА
-       ========================================================= */
-    // Синий вариант включён по умолчанию (можно переключить через ?theme=red или клавишу E)
     const DEFAULT_THEME = 'blue';
 
-    const STORAGE_KEY = 'club_price_tv_red_v9';
-    const REMOTE_URL_KEY = 'club_price_remote_url_v9';
+    const STORAGE_KEY = 'club_price_tv_ny_v13';
+    const REMOTE_URL_KEY = 'club_price_remote_url_v13';
     const ROTATE_KEY = 'club_price_rotate_v9';
     const THEME_KEY = 'club_price_theme_v10';
     const LOGO_KEY = 'club_price_custom_logo_v9';
@@ -1611,36 +1775,47 @@
     const DEFAULT_DATA = {
       sideWord: 'PRICE',
       title: 'ПРАЙС-ЛИСТ',
-      subtitle: 'ONLINE • АКТУАЛЬНЫЕ ТАРИФЫ КЛУБА',
+      subtitle: 'ONLINE • НОВОГОДНИЕ ТАРИФЫ КЛУБА',
       stdTitle: 'PC • ОБЫЧНЫЙ ЗАЛ',
       vipTitle: 'PC • VIP ЗАЛ',
       ps5Title: 'PLAYSTATION 5',
       ps5Note: '4K TV • DualSense • 2 геймпада',
       std: [
         { label: '1 час', sub: '', weekday: '150₽', weekend: '170₽' },
+        { label: 'Утро', sub: '08:00 – 12:00', weekday: '350₽', weekend: '' },
         { label: '3 часа', sub: '', weekday: '400₽', weekend: '500₽' },
-        { label: '5 часов', sub: '08:00 – 13:00', weekday: '500₽', weekend: '500₽' },
-        { label: '5 часов', sub: '13:00 – 08:00', weekday: '600₽', weekend: '700₽' },
-        { label: 'Ночь', sub: '22:00 – 07:00', weekday: '800₽', weekend: '900₽' }
+        { label: '5 часов', sub: '', weekday: '600₽', weekend: '700₽' }
       ],
+      specialPack: {
+        tag: 'ОБЩЕЕ',
+        title: 'ПАКЕТ 18 ЧАСОВ',
+        sub: 'ЛЮБОЙ ДЕНЬ',
+        price: '1500₽'
+      },
       vip: [
         { label: '1 час', sub: '', weekday: '200₽', weekend: '220₽' },
         { label: '3 часа', sub: '', weekday: '500₽', weekend: '600₽' },
-        { label: '5 часов', sub: '08:00 – 13:00', weekday: '600₽', weekend: '700₽' },
-        { label: '5 часов', sub: '13:00 – 08:00', weekday: '700₽', weekend: '800₽' },
-        { label: 'Ночь', sub: '22:00 – 07:00', weekday: '900₽', weekend: '1000₽' }
+        { label: '5 часов', sub: '', weekday: '700₽', weekend: '800₽' },
+        { label: 'Ночь', sub: '', weekday: '900₽', weekend: '1000₽' }
       ],
       ps5: [
         { label: '1 час', sub: '', price: '400₽' },
-        { label: 'Ночь', sub: '22:00 – 07:00', price: '2000₽' }
+        { label: 'Ночь', sub: '00:00 – 08:00', oldPrice: '2000₽', price: '1200₽' }
       ],
+      ps5Promo: {
+        badge: '2+1 = 3',
+        label: 'АКЦИЯ PLAYSTATION 5',
+        time: 'С 08:00 ДО 17:00 • ТОЛЬКО БУДНИ'
+      },
       promo: {
-        badge: 'СКОРО',
-        subtitle: 'АКЦИЯ • ПАКЕТ «НОЧЬ»',
+        badge: 'УЖЕ В ПРОДАЖЕ',
+        subtitle: 'ПАКЕТ «ГРЕХ НЕ ВЗЯТЬ»',
         word: 'НОЧЬ',
-        amount: '499 ₽',
-        time: '00:00 – 10:00',
-        cond: 'будни • обычный зал'
+        oldAmount: '1000₽',
+        amount: '499₽',
+        time: '00:00 – 08:00',
+        hall: 'СТАНДАРТ',
+        cond: 'АКЦИЯ ДЕЙСТВУЕТ НА 1 ЧЕЛОВЕКА!'
       }
     };
 
@@ -1653,9 +1828,6 @@
     let screenRotation = loadInitialRotation();
     let currentTheme = loadInitialTheme();
 
-    /* =========================================================
-       ЗАГРУЗКА СОХРАНЁННЫХ НАСТРОЕК
-       ========================================================= */
     function loadPriceData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1664,6 +1836,8 @@
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
           ...parsed,
+          specialPack: { ...DEFAULT_DATA.specialPack, ...(parsed.specialPack || {}) },
+          ps5Promo: { ...DEFAULT_DATA.ps5Promo, ...(parsed.ps5Promo || {}) },
           promo: { ...DEFAULT_DATA.promo, ...(parsed.promo || {}) }
         };
       } catch (err) {
@@ -1684,7 +1858,6 @@
           if ([0, 90, 180, 270].includes(deg)) return deg;
         }
       } catch (e) {}
-      // По умолчанию 90° по часовой стрелке под вертикальный ТВ с горизонтальным выходом Windows
       return 90;
     }
 
@@ -1711,22 +1884,16 @@
       renderPriceBoard();
     }
 
-    /* Масштабирование и поворот 1080×1920 ровно под окно ТВ/браузера */
     function applyScreenRotation() {
       const wrapper = document.getElementById('tv-rotate-wrapper');
       if (!wrapper) return;
-
       const baseW = 1080;
       const baseH = 1920;
       const isSideways = screenRotation === 90 || screenRotation === 270;
       const targetW = isSideways ? baseH : baseW;
       const targetH = isSideways ? baseW : baseH;
       const scale = Math.min(window.innerWidth / targetW, window.innerHeight / targetH);
-
       wrapper.style.transform = `scale(${scale}) rotate(${screenRotation}deg)`;
-
-      const label = document.getElementById('float-rotate-label');
-      if (label) label.textContent = `${screenRotation}°`;
     }
 
     function setScreenRotation(deg, notify = true) {
@@ -1736,9 +1903,6 @@
       if (notify) showToast(`Поворот экрана: ${screenRotation}°`);
     }
 
-    /* =========================================================
-       ОТРИСОВКА ПРАЙС-ЛИСТА
-       ========================================================= */
     function escapeHTML(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -1749,14 +1913,16 @@
 
     function buildPcRowHTML(item, idx) {
       const hasSub = Boolean(item.sub && item.sub.trim());
+      const wk = item.weekday && item.weekday.trim() ? escapeHTML(item.weekday) : '—';
+      const we = item.weekend && item.weekend.trim() ? escapeHTML(item.weekend) : '—';
       return `
         <div class="pc-row" style="--row-idx: ${idx};">
           <div class="pc-label-wrap">
             <span class="pc-label">${escapeHTML(item.label)}</span>
             ${hasSub ? `<span class="pc-sub">${escapeHTML(item.sub)}</span>` : ''}
           </div>
-          <div class="price-value">${escapeHTML(item.weekday)}</div>
-          <div class="price-value price-value--weekend">${escapeHTML(item.weekend)}</div>
+          <div class="price-value">${wk}</div>
+          <div class="price-value price-value--weekend">${we}</div>
         </div>
       `;
     }
@@ -1774,11 +1940,9 @@
       container.innerHTML = DEFAULT_LOGO_SVG;
     }
 
-    /* Автоматическая подгрузка фото подарков (localStorage -> файлы из репозитория -> SVG) */
     function loadGiftMedia(containerId, storageKey, repoCandidates, fallbackSvg, altText) {
       const box = document.getElementById(containerId);
       if (!box) return;
-
       try {
         const saved = localStorage.getItem(storageKey);
         if (saved) {
@@ -1820,19 +1984,21 @@
     }
 
     function buildRefColumnsHTML(items, offsetIdx) {
-      const buildCol = (field, colOffset) => items.map((item, i) => {
-        const subText = formatRefSub(item.sub);
-        return `
-          <div class="ref-row">
-            <div class="ref-pill" style="--row-idx: ${offsetIdx + colOffset + i};">
-              <div class="ref-pill-top">${escapeHTML(item.label)}</div>
-              ${subText ? `<div class="ref-pill-sub">${escapeHTML(subText)}</div>` : ''}
+      const buildCol = (field, colOffset) => items
+        .filter((item) => item[field] && item[field].trim() !== '')
+        .map((item, i) => {
+          const subText = formatRefSub(item.sub);
+          return `
+            <div class="ref-row">
+              <div class="ref-pill" style="--row-idx: ${offsetIdx + colOffset + i};">
+                <div class="ref-pill-top">${escapeHTML(item.label)}</div>
+                ${subText ? `<div class="ref-pill-sub">${escapeHTML(subText)}</div>` : ''}
+              </div>
+              <div class="ref-dots"></div>
+              <div class="ref-price">${escapeHTML(item[field])}</div>
             </div>
-            <div class="ref-dots"></div>
-            <div class="ref-price">${escapeHTML(item[field])}</div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
 
       return `
         <div class="ref-cols">
@@ -1860,22 +2026,32 @@
       document.getElementById('ps5-title').textContent = isBlue ? 'ЦЕНЫ PLAYSTATION 5' : (priceData.ps5Title || DEFAULT_DATA.ps5Title);
       document.getElementById('ps5-note').textContent = priceData.ps5Note || DEFAULT_DATA.ps5Note;
 
-      // Обычный зал и VIP зал
       if (isBlue) {
         document.getElementById('std-list').innerHTML = buildRefColumnsHTML(priceData.std, 0);
         document.getElementById('vip-list').innerHTML = buildRefColumnsHTML(priceData.vip, 5);
       } else {
-        document.getElementById('std-list').innerHTML = priceData.std
-          .map((item, i) => buildPcRowHTML(item, i))
-          .join('');
-        document.getElementById('vip-list').innerHTML = priceData.vip
-          .map((item, i) => buildPcRowHTML(item, i + 5))
-          .join('');
+        document.getElementById('std-list').innerHTML = priceData.std.map((item, i) => buildPcRowHTML(item, i)).join('');
+        document.getElementById('vip-list').innerHTML = priceData.vip.map((item, i) => buildPcRowHTML(item, i + 5)).join('');
       }
 
-      // PlayStation 5
+      const sp = priceData.specialPack || DEFAULT_DATA.specialPack;
+      document.getElementById('special-pack-container').innerHTML = `
+        <div class="special-pack-strip">
+          <div class="special-pack-left">
+            <span class="special-pack-tag">${escapeHTML(sp.tag)}</span>
+            <span class="special-pack-title">${escapeHTML(sp.title)}</span>
+            ${sp.sub ? `<span class="special-pack-sub">• ${escapeHTML(sp.sub)}</span>` : ''}
+          </div>
+          <div class="special-pack-price">${escapeHTML(sp.price)}</div>
+        </div>
+      `;
+
       const ps0 = priceData.ps5[0] || DEFAULT_DATA.ps5[0];
       const ps1 = priceData.ps5[1] || DEFAULT_DATA.ps5[1];
+      const ps1PriceHTML = ps1.oldPrice
+        ? `<div class="sale-price-stack"><span class="old-price-strike">${escapeHTML(ps1.oldPrice)}</span><span class="new-price-hot">${escapeHTML(ps1.price)}</span></div>`
+        : `<div class="${isBlue ? 'ref-price' : 'price-value price-value--weekend'}">${escapeHTML(ps1.price)}</div>`;
+
       if (isBlue) {
         const sub0 = formatRefSub(ps0.sub);
         const sub1 = formatRefSub(ps1.sub);
@@ -1895,7 +2071,7 @@
               ${sub1 ? `<div class="ref-pill-sub">${escapeHTML(sub1)}</div>` : ''}
             </div>
             <div class="ref-dots"></div>
-            <div class="ref-price">${escapeHTML(ps1.price)}</div>
+            ${ps1PriceHTML}
           </div>
         `;
       } else {
@@ -1913,26 +2089,35 @@
               <div class="ps5-item-title">${escapeHTML(ps1.label)}</div>
               ${ps1.sub ? `<div class="ps5-item-sub">${escapeHTML(ps1.sub)}</div>` : ''}
             </div>
-            <div class="price-value price-value--weekend">${escapeHTML(ps1.price)}</div>
+            ${ps1PriceHTML}
           </div>
         `;
       }
 
-      // Акция
+      const pp = priceData.ps5Promo || DEFAULT_DATA.ps5Promo;
+      document.getElementById('ps5-promo-container').innerHTML = `
+        <div class="ps5-promo-strip">
+          <div class="ps5-promo-left">
+            <span class="ps5-promo-badge">${escapeHTML(pp.badge)}</span>
+            <span class="ps5-promo-label">${escapeHTML(pp.label)}</span>
+          </div>
+          <div class="ps5-promo-time">${escapeHTML(pp.time)}</div>
+        </div>
+      `;
+
       document.getElementById('promo-badge').textContent = priceData.promo.badge;
       document.getElementById('promo-subtitle').textContent = priceData.promo.subtitle;
       document.getElementById('promo-word').textContent = priceData.promo.word;
+      document.getElementById('promo-old-amount').textContent = priceData.promo.oldAmount || '1000₽';
       document.getElementById('promo-amount').textContent = priceData.promo.amount;
       document.getElementById('promo-time').textContent = priceData.promo.time;
+      document.getElementById('promo-hall').textContent = priceData.promo.hall || DEFAULT_DATA.promo.hall;
       document.getElementById('promo-cond').textContent = priceData.promo.cond;
 
       renderLogo();
       renderGiftImages();
     }
 
-    /* =========================================================
-       ЖИВЫЕ ЧАСЫ И ЗАЩИТА МАТРИЦЫ ТВ ОТ ВЫГОРАНИЯ
-       ========================================================= */
     function updateClock() {
       const now = new Date();
       document.getElementById('clock-hh').textContent = String(now.getHours()).padStart(2, '0');
@@ -1950,7 +2135,7 @@
     }
 
     /* =========================================================
-       ФОНОВЫЕ ЧАСТИЦЫ И СВЕТОВЫЕ ШТРИХИ НА CANVAS
+       КОСМИЧЕСКИЙ ФОН: НАСЫЩЕННЫЕ ЗВЁЗДЫ + БОЛЬШЕ МЕТЕОРИТОВ
        ========================================================= */
     function initParticles() {
       const canvas = document.getElementById('particles-canvas');
@@ -1959,70 +2144,147 @@
       const W = 1080;
       const H = 1920;
 
-      const dots = Array.from({ length: 34 }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.9 + 0.7,
-        vy: -(Math.random() * 0.28 + 0.1),
-        vx: (Math.random() - 0.5) * 0.14,
-        alpha: Math.random() * 0.35 + 0.1,
-        phase: Math.random() * Math.PI * 2
-      }));
+      const starColors = ['#ffffff', '#e0f2fe', '#fef08a', '#e9d5ff', '#7dd3fc', '#a7f3d0'];
+      const stars = Array.from({ length: 220 }, (_, idx) => {
+        const layer = idx % 3;
+        const speed = layer === 0 ? 0.16 : layer === 1 ? 0.38 : 0.65;
+        return {
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: layer === 0 ? Math.random() * 1.7 + 1.1 : layer === 1 ? Math.random() * 2.5 + 1.7 : Math.random() * 3.3 + 2.2,
+          vx: (Math.random() * 0.22 + 0.07) * speed,
+          vy: -(Math.random() * 0.52 + 0.26) * speed,
+          alpha: layer === 0 ? 0.72 + Math.random() * 0.28 : 0.88 + Math.random() * 0.12,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.02 + Math.random() * 0.042,
+          isSparkle: layer >= 1 && Math.random() < 0.62,
+          color: starColors[Math.floor(Math.random() * starColors.length)]
+        };
+      });
 
-      const streaks = Array.from({ length: 6 }, () => ({
-        x: 180 + Math.random() * (W - 220),
-        y: Math.random() * H,
-        len: 70 + Math.random() * 110,
-        vy: -(0.7 + Math.random() * 0.8),
-        alpha: 0.08 + Math.random() * 0.08
-      }));
+      // Падающая звезда строго раз в 5 секунд — сбалансированная яркость (не режет глаз, но заметна)
+      const shootingStars = [];
+      function spawnShootingStar() {
+        const hue = Math.random() < 0.35 ? 'rgba(253, 224, 71,' : 'rgba(147, 217, 255,';
+        shootingStars.push({
+          x: 320 + Math.random() * 720,
+          y: 260 + Math.random() * 1250,
+          vx: -(6.8 + Math.random() * 3.2),
+          vy: 2.8 + Math.random() * 1.8,
+          len: 175 + Math.random() * 85,
+          life: 0,
+          maxLife: 58,
+          hue
+        });
+      }
 
-      function draw() {
+      // Первая звезда пролетит через ~1.4 сек, далее ровно каждые 5 секунд
+      let lastMeteorAt = performance.now() - 3600;
+
+      function drawFourPointStar(x, y, radius, alpha, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = Math.min(1, alpha);
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const inner = radius * 0.28;
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? radius * 3.4 : inner;
+          const angle = (i * Math.PI) / 4;
+          const px = Math.cos(angle) * r;
+          const py = Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        // Яркое белое ядро
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function draw(now) {
         ctx.clearRect(0, 0, W, H);
 
-        // Тонкие восходящие штрихи
-        for (const s of streaks) {
-          s.y += s.vy;
-          if (s.y + s.len < 0) {
-            s.y = H + 40;
-            s.x = 180 + Math.random() * (W - 220);
-          }
-          const grad = ctx.createLinearGradient(s.x, s.y, s.x, s.y + s.len);
-          grad.addColorStop(0, 'rgba(103, 200, 255, 0)');
-          grad.addColorStop(0.5, `rgba(103, 200, 255, ${s.alpha})`);
-          grad.addColorStop(1, 'rgba(103, 200, 255, 0)');
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(s.x, s.y);
-          ctx.lineTo(s.x, s.y + s.len);
-          ctx.stroke();
+        if (now - lastMeteorAt >= 5000) {
+          lastMeteorAt = now;
+          spawnShootingStar();
         }
 
-        // Мерцающие частицы
-        for (const p of dots) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.phase += 0.02;
-          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-          if (p.x < 0) p.x = W;
-          if (p.x > W) p.x = 0;
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += s.twinkleSpeed;
 
-          const a = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
-          ctx.fillStyle = `rgba(120, 204, 255, ${a.toFixed(3)})`;
+          if (s.y < -16) { s.y = H + 16; s.x = Math.random() * W; }
+          if (s.x > W + 16) { s.x = -16; }
+
+          const a = s.alpha * (0.68 + 0.32 * Math.sin(s.phase));
+          if (s.isSparkle) {
+            drawFourPointStar(s.x, s.y, s.r, a, s.color);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, a);
+            ctx.shadowColor = s.color;
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life += 1;
+
+          const progress = st.life / st.maxLife;
+          const env = progress < 0.2 ? progress / 0.2 : 1 - (progress - 0.2) / 0.8;
+          const alpha = env * 0.68;
+          const tailX = st.x - st.vx * (st.len / 11);
+          const tailY = st.y - st.vy * (st.len / 11);
+
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.92).toFixed(3)})`);
+          grad.addColorStop(0.35, `${st.hue} ${(alpha * 0.58).toFixed(3)})`);
+          grad.addColorStop(1, `${st.hue} 0)`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.3;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, alpha * 0.92);
+          ctx.shadowColor = '#bae6fd';
+          ctx.shadowBlur = 8;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 2.5, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
+
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+          }
         }
 
         requestAnimationFrame(draw);
       }
-      draw();
+      requestAnimationFrame(draw);
     }
 
-    /* =========================================================
-       УДАЛЁННАЯ СИНХРОНИЗАЦИЯ JSON (?config=...)
-       ========================================================= */
     async function syncRemoteConfig() {
       if (!remoteConfigUrl) return;
       try {
@@ -2034,18 +2296,15 @@
           priceData = {
             ...priceData,
             ...remote,
+            specialPack: { ...priceData.specialPack, ...(remote.specialPack || {}) },
+            ps5Promo: { ...priceData.ps5Promo, ...(remote.ps5Promo || {}) },
             promo: { ...priceData.promo, ...(remote.promo || {}) }
           };
           renderPriceBoard();
         }
-      } catch (e) {
-        // Тихо продолжаем работу на локальных данных
-      }
+      } catch (e) {}
     }
 
-    /* =========================================================
-       РЕДАКТОР НАСТРОЕК (КЛАВИША E) И TOAST
-       ========================================================= */
     let toastTimer = null;
     function showToast(msg) {
       const box = document.getElementById('toast-box');
@@ -2064,6 +2323,7 @@
       document.getElementById('inp-remoteConfigUrl').value = remoteConfigUrl;
       document.getElementById('inp-sideWord').value = priceData.sideWord;
       document.getElementById('inp-title').value = priceData.title;
+      document.getElementById('inp-pack18-price').value = (priceData.specialPack && priceData.specialPack.price) || '1500₽';
       document.getElementById('inp-ps5-hour').value = priceData.ps5[0].price;
       document.getElementById('inp-ps5-night').value = priceData.ps5[1].price;
       document.getElementById('inp-promo-badge').value = priceData.promo.badge;
@@ -2085,14 +2345,8 @@
       document.getElementById('editor-vip-rows').innerHTML = buildEditorRows(priceData.vip, 'vip');
     }
 
-    function openEditor() {
-      populateEditor();
-      editorModal.classList.remove('hidden');
-    }
-
-    function closeEditor() {
-      editorModal.classList.add('hidden');
-    }
+    function openEditor() { populateEditor(); editorModal.classList.remove('hidden'); }
+    function closeEditor() { editorModal.classList.add('hidden'); }
 
     function saveFromEditor() {
       setScreenRotation(Number(document.getElementById('inp-rotation').value), false);
@@ -2103,20 +2357,19 @@
 
       priceData.sideWord = document.getElementById('inp-sideWord').value.trim() || 'PRICE';
       priceData.title = document.getElementById('inp-title').value.trim() || 'ПРАЙС-ЛИСТ';
+      priceData.specialPack.price = document.getElementById('inp-pack18-price').value.trim() || '1500₽';
       priceData.ps5[0].price = document.getElementById('inp-ps5-hour').value.trim() || '400₽';
-      priceData.ps5[1].price = document.getElementById('inp-ps5-night').value.trim() || '2000₽';
-      priceData.promo.badge = document.getElementById('inp-promo-badge').value.trim() || 'СКОРО';
-      priceData.promo.amount = document.getElementById('inp-promo-amount').value.trim() || '499 ₽';
-      priceData.promo.time = document.getElementById('inp-promo-time').value.trim() || '00:00 – 10:00';
-      priceData.promo.cond = document.getElementById('inp-promo-cond').value.trim() || 'будни • обычный зал';
+      priceData.ps5[1].price = document.getElementById('inp-ps5-night').value.trim() || '1200₽';
+      priceData.promo.badge = document.getElementById('inp-promo-badge').value.trim() || 'УЖЕ В ПРОДАЖЕ';
+      priceData.promo.amount = document.getElementById('inp-promo-amount').value.trim() || '499₽';
+      priceData.promo.time = document.getElementById('inp-promo-time').value.trim() || '00:00 – 08:00';
+      priceData.promo.cond = document.getElementById('inp-promo-cond').value.trim() || 'АКЦИЯ ДЕЙСТВУЕТ НА 1 ЧЕЛОВЕКА';
 
       editorModal.querySelectorAll('input[data-group]').forEach((inp) => {
         const g = inp.dataset.group;
         const idx = Number(inp.dataset.idx);
         const f = inp.dataset.field;
-        if (priceData[g] && priceData[g][idx]) {
-          priceData[g][idx][f] = inp.value.trim();
-        }
+        if (priceData[g] && priceData[g][idx]) priceData[g][idx][f] = inp.value.trim();
       });
 
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(priceData)); } catch (e) {}
@@ -2126,7 +2379,6 @@
       if (remoteConfigUrl) syncRemoteConfig();
     }
 
-    /* Копирование JSON-конфига (совместимо с iframe) */
     function copyJsonConfig() {
       const text = JSON.stringify(priceData, null, 2);
       const ta = document.createElement('textarea');
@@ -2135,18 +2387,11 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('JSON-конфиг скопирован в буфер');
-      } catch (e) {
-        showToast('Не удалось скопировать JSON');
-      }
+      try { document.execCommand('copy'); showToast('JSON-конфиг скопирован в буфер'); }
+      catch (e) { showToast('Не удалось скопировать JSON'); }
       document.body.removeChild(ta);
     }
 
-    /* =========================================================
-       ОБРАБОТЧИКИ СОБЫТИЙ
-       ========================================================= */
     document.getElementById('close-editor-btn').addEventListener('click', closeEditor);
     document.getElementById('save-editor-btn').addEventListener('click', saveFromEditor);
     document.getElementById('copy-json-btn').addEventListener('click', copyJsonConfig);
@@ -2186,10 +2431,7 @@
     bindGiftUpload('inp-ps5-file', PS5_IMG_KEY, 'PlayStation 5');
 
     document.getElementById('reset-gifts-btn').addEventListener('click', () => {
-      try {
-        localStorage.removeItem(COLA_IMG_KEY);
-        localStorage.removeItem(PS5_IMG_KEY);
-      } catch (e) {}
+      try { localStorage.removeItem(COLA_IMG_KEY); localStorage.removeItem(PS5_IMG_KEY); } catch (e) {}
       renderGiftImages();
       showToast('Фото подарков сброшены');
     });
@@ -2208,15 +2450,11 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !editorModal.classList.contains('hidden')) {
-        closeEditor();
-        return;
-      }
+      if (e.key === 'Escape' && !editorModal.classList.contains('hidden')) { closeEditor(); return; }
       if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
         const k = e.key.toLowerCase();
-        if (k === 'r' || k === 'к') {
-          setScreenRotation((screenRotation + 90) % 360, true);
-        } else if (k === 'e' || k === 'у') {
+        if (k === 'r' || k === 'к') setScreenRotation((screenRotation + 90) % 360, true);
+        else if (k === 'e' || k === 'у') {
           if (editorModal.classList.contains('hidden')) openEditor();
           else closeEditor();
         }
@@ -2225,7 +2463,6 @@
 
     window.addEventListener('resize', applyScreenRotation);
 
-    /* Запуск после загрузки страницы */
     window.onload = function () {
       applyTheme();
       applyScreenRotation();
